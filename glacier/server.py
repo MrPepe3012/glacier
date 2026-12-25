@@ -35,7 +35,7 @@ class Tool:
                 raise UserError("Falta web/index.html.")
             backend = folder / "backend.py"
             if backend.is_file():
-                spec = importlib.util.spec_from_file_location(f"blizzard_tool_{self.id}", backend)
+                spec = importlib.util.spec_from_file_location(f"glacier_tool_{self.id}", backend)
                 module = importlib.util.module_from_spec(spec)
                 spec.loader.exec_module(module)
                 self.routes = module.ROUTES
@@ -113,7 +113,7 @@ def get_status(req):
     need = [("yt-dlp", "descargar de YouTube"), ("ffmpeg", "convertir canciones")]
     missing = [{"name": n, "affects": a, "fix": f"winget install {n}"} for n, a in need if not shutil.which(n)]
     if not core.ENGINE.is_file():
-        missing.append({"name": "blizzard-engine", "affects": "los mapas de audio", "fix": "engine\\build.ps1"})
+        missing.append({"name": "glacier-engine", "affects": "los mapas de audio", "fix": "engine\\build.ps1"})
     return {"missing": missing}
 
 
@@ -138,7 +138,7 @@ def post_forget(req):
 
 
 COMMON = {
-    ("GET", "ping"): lambda req: {"app": "blizzard"},
+    ("GET", "ping"): lambda req: {"app": "glacier"},
     ("GET", "tools"): lambda req: {"tools": [t.public() for t in req.server.tools.values()]},
     ("GET", "state"): get_state,
     ("GET", "status"): get_status,
@@ -235,7 +235,7 @@ class Handler(BaseHTTPRequestHandler):
         if method == "POST" and path == "api/bye":  # sendBeacon no puede añadir cabeceras
             self.server.clients.bye(query.get("client", ""))
             return self.send_json(200, {"ok": True})
-        if method == "POST" and self.headers.get("X-Blizzard") != "1":
+        if method == "POST" and self.headers.get("X-Glacier") != "1":
             return self.send_json(403, {"error": "Prohibido"})
         if path == "api/heartbeat":
             self.server.clients.beat(query.get("client", ""))

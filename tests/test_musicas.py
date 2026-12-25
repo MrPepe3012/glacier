@@ -6,7 +6,7 @@ from pathlib import Path
 
 from helpers import OGG, Client, make_target
 
-from blizzard import core, targets
+from glacier import core, targets
 
 VID = "prueba12345"
 

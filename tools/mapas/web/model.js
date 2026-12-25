@@ -150,7 +150,7 @@ export function explain(p, doc) {
     RESOURCE_MISMATCH: "El mapa pertenece a otro sonido: probablemente se copió o se cambió de nombre.",
     INVALID_JSON: "El archivo no es un JSON válido.",
     FILE_TOO_LARGE: "El archivo supera los 8 MiB que admite un mapa.",
-    UNSUPPORTED_VERSION: "Usa una versión del formato que Blizzard Studio no conoce.",
+    UNSUPPORTED_VERSION: "Usa una versión del formato que Glacier no conoce.",
     UNKNOWN_FIELD: `Contiene un campo que el formato no define${where}.`,
     MISSING_FIELD: `Falta un campo obligatorio${where}.`,
     INVALID_TYPE: `Un campo tiene un tipo de dato incorrecto${where}.`,

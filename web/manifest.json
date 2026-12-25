@@ -1,5 +1,5 @@
 {
-  "name": "Blizzard Studio", "short_name": "Blizzard Studio", "start_url": "/", "display": "standalone",
+  "name": "Glacier", "short_name": "Glacier", "start_url": "/", "display": "standalone",
   "background_color": "#0a101b", "theme_color": "#0a101b",
   "icons": [{ "src": "/icon-256.png", "sizes": "256x256", "type": "image/png" }]
 }

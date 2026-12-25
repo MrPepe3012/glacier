@@ -15,10 +15,10 @@ from .server import HOST, Server
 PORTS = range(8790, 8800)
 
 
-def is_blizzard(port):
+def is_glacier(port):
     try:
         with urllib.request.urlopen(f"http://{HOST}:{port}/api/ping", timeout=0.6) as r:
-            return json.loads(r.read()).get("app") == "blizzard"
+            return json.loads(r.read()).get("app") == "glacier"
     except (OSError, ValueError, AttributeError):
         return False
 
@@ -46,21 +46,21 @@ def open_window(port):
 
 
 def main():
-    forced = os.environ.get("BLIZZARD_PORT")
+    forced = os.environ.get("GLACIER_PORT")
     server = None
     for port in [int(forced)] if forced else PORTS:
         try:
             server = Server(port)
             break
         except OSError:
-            if is_blizzard(port):
+            if is_glacier(port):
                 return open_window(port)
     if server is None:
-        raise SystemExit("No hay ningún puerto libre para Blizzard Studio.")
+        raise SystemExit("No hay ningún puerto libre para Glacier.")
     core.import_legacy()
     threading.Thread(target=server.serve_forever, daemon=True).start()
-    if os.environ.get("BLIZZARD_NO_WINDOW") == "1":
-        print(f"Blizzard Studio en http://{HOST}:{port}", flush=True)
+    if os.environ.get("GLACIER_NO_WINDOW") == "1":
+        print(f"Glacier en http://{HOST}:{port}", flush=True)
         while True:
             time.sleep(1)
     open_window(port)

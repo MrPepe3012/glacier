@@ -12,8 +12,8 @@ import uuid
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
-from blizzard.core import DATA_DIR, NO_WINDOW, Bytes, UserError, program, remember_target, write_lock
-from blizzard.targets import (NAMESPACE_RE, PACK_MCMETA, SOUND_NAME_RE, datagen_lang, dump_json, exclusive_files,
+from glacier.core import DATA_DIR, NO_WINDOW, Bytes, UserError, program, remember_target, write_lock
+from glacier.targets import (NAMESPACE_RE, PACK_MCMETA, SOUND_NAME_RE, datagen_lang, dump_json, exclusive_files,
                               java_string, map_rel, read_json, resolve_target, sound_file_rel, update_generated_lang)
 
 CACHE_DIR = DATA_DIR / "youtube"
@@ -231,7 +231,7 @@ def add_sound(data):
                 n += 1
         file_rel = f"assets/{ns}/sounds/{path}.ogg"
         changes[file_rel] = ogg
-        # El mapa de este mismo .ogg se conserva: queda desactualizado y Blizzard Studio lo advierte.
+        # El mapa de este mismo .ogg se conserva: queda desactualizado y Glacier lo advierte.
         changes.pop(map_rel(file_rel), None)
         stale_map = target.read(map_rel(file_rel)) is not None
         sound = {"name": f"{ns}:{path}"}

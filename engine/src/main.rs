@@ -1,4 +1,4 @@
-//! Puente entre Blizzard y `audio-map-editor`: analiza audio, lee mapas y escribe su JSON canónico.
+//! Puente entre Glacier y `audio-map-editor`: analiza audio, lee mapas y escribe su JSON canónico.
 //! Todo el análisis y las reglas del formato viven en la biblioteca original; aquí solo se traduce a JSON.
 
 use std::fs;
@@ -88,7 +88,7 @@ fn analyze(args: &[String]) -> Result<Value, Value> {
 
     let progress = AtomicU64::new(0);
     let finished = AtomicBool::new(false);
-    let cancel = AtomicBool::new(false); // Blizzard cancela terminando el proceso.
+    let cancel = AtomicBool::new(false); // Glacier cancela terminando el proceso.
     let result = std::thread::scope(|scope| {
         scope.spawn(|| {
             while !finished.load(Ordering::Relaxed) {

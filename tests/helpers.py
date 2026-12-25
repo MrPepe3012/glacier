@@ -10,9 +10,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-os.environ.setdefault("BLIZZARD_DATA", tempfile.mkdtemp(prefix="blizzard-test-"))
+os.environ.setdefault("GLACIER_DATA", tempfile.mkdtemp(prefix="glacier-test-"))
 
-from blizzard.server import Server  # noqa: E402
+from glacier.server import Server  # noqa: E402
 
 AF = ROOT.parent / "audio-framework"
 OGG = (AF / "fixtures/audio/pulses.ogg").read_bytes()
@@ -30,7 +30,7 @@ class Client:
         self.server.server_close()
 
     def raw(self, path, body=None, headers=None):
-        h = {"X-Blizzard": "1", "Content-Type": "application/json"}
+        h = {"X-Glacier": "1", "Content-Type": "application/json"}
         h.update(headers or {})
         if body is not None and not isinstance(body, bytes):
             body = json.dumps(body).encode()

@@ -1,8 +1,8 @@
 [package]
-name = "blizzard-engine"
+name = "glacier-engine"
 version = "0.1.0"
 edition = "2024"
-description = "Puente entre Blizzard Studio y el motor de audio-framework"
+description = "Puente entre Glacier y el motor de audio-framework"
 
 [dependencies]
 # Biblioteca original, sin su interfaz gráfica.

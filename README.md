@@ -1,4 +1,4 @@
-# Blizzard Studio
+# Glacier
 
 Centro de herramientas de escritorio para proyectos de Minecraft, en Windows. Reúne en una sola ventana:
 
@@ -17,7 +17,7 @@ winget install -e --id Gyan.FFmpeg
 winget install -e --id yt-dlp.yt-dlp
 ```
 
-Después, doble clic en `BlizzardStudio.pyw`.
+Después, doble clic en `Glacier.pyw`.
 
 ## Documentación
 
@@ -25,5 +25,5 @@ Después, doble clic en `BlizzardStudio.pyw`.
 |---|---|
 | [Guía](docs/GUIA.md) | Instalar en otro equipo, usar la aplicación, ampliarla y resolver problemas |
 | [CLAUDE.md](CLAUDE.md) | Contexto que Claude lee por sí solo al abrir esta carpeta |
-| [Diseño](docs/superpowers/specs/2026-12-24-blizzard-design.md) | Decisiones aprobadas y criterios de aceptación |
-| [Plan](docs/superpowers/plans/2026-12-24-blizzard.md) | Cómo se construyó, por partes |
+| [Diseño](docs/superpowers/specs/2026-12-24-glacier-design.md) | Decisiones aprobadas y criterios de aceptación |
+| [Plan](docs/superpowers/plans/2026-12-24-glacier.md) | Cómo se construyó, por partes |

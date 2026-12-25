@@ -1,4 +1,4 @@
-# Blizzard: diseño
+# Glacier: diseño
 
 Fecha: 24 de diciembre de 2026. Estado: pendiente de aprobación.
 
@@ -6,10 +6,10 @@ Leyenda: **[Usted]** es una decisión suya; **[Propuesta]** es criterio mío y p
 
 ## 1. Intención
 
-Blizzard es una aplicación de escritorio para Windows que reúne varias herramientas en una sola ventana **[Usted]**. Nace con dos:
+Glacier es una aplicación de escritorio para Windows que reúne varias herramientas en una sola ventana **[Usted]**. Nace con dos:
 
 1. **Músicas**: el actual Sound Studio (`Desktop\mc-sound-studio-main`). Convierte un enlace de YouTube en un sonido dentro de un resource pack o mod.
-2. **Mapas de audio**: el editor de los `.json` de `audio-framework`, **rehecho dentro de Blizzard** **[Usted]**.
+2. **Mapas de audio**: el editor de los `.json` de `audio-framework`, **rehecho dentro de Glacier** **[Usted]**.
 
 Motivo supuesto, pendiente de su corrección: llevar una canción hasta el mod, con su mapa de audio, sin saltar entre programas ni copiar rutas a mano.
 
@@ -24,14 +24,14 @@ Motivo supuesto, pendiente de su corrección: llevar una canción hasta el mod, 
 
 **Fuera de alcance**
 
-- Modificar los dos proyectos originales. Blizzard los lee o los copia; nunca escribe en ellos.
+- Modificar los dos proyectos originales. Glacier los lee o los copia; nunca escribe en ellos.
 - Instalador, actualizaciones automáticas, macOS y Linux.
 - Reconocer instrumentos o etiquetar golpes automáticamente.
 - Nuevas funciones de edición que el editor actual no tenga.
 
 **Qué sería un fracaso aunque funcionase**
 
-- Que un mapa guardado con Blizzard difiera del que produciría el editor original con los mismos datos.
+- Que un mapa guardado con Glacier difiera del que produciría el editor original con los mismos datos.
 - Que se pierdan ediciones al cambiar de herramienta o cerrar la ventana sin aviso.
 - Que un mapa existente se sobrescriba sin que usted lo haya pedido.
 
@@ -41,8 +41,8 @@ Motivo supuesto, pendiente de su corrección: llevar una canción hasta el mod, 
 
 | Opción | Ventaja | Coste |
 |---|---|---|
-| A. Abrir su ventana actual desde Blizzard | Reutiliza todo | Dos ventanas, dos estéticas |
-| **B. Rehacerlo dentro de Blizzard — elegida [Usted]** | Una ventana, un estilo, puente directo | Hay que reescribir la interfaz |
+| A. Abrir su ventana actual desde Glacier | Reutiliza todo | Dos ventanas, dos estéticas |
+| **B. Rehacerlo dentro de Glacier — elegida [Usted]** | Una ventana, un estilo, puente directo | Hay que reescribir la interfaz |
 
 **Cómo construir la opción B**
 
@@ -50,7 +50,7 @@ Motivo supuesto, pendiente de su corrección: llevar una canción hasta el mod, 
 |---|---|---|
 | **1. Interfaz web, servidor Python y el motor Rust original — [Propuesta]** | Análisis y validación idénticos; Músicas se conserva casi intacta | Un pequeño ejecutable adicional |
 | 2. Reescribir también el análisis en Python o JavaScript | Sin Rust | Duplica algoritmos ya probados y puede dar mapas distintos |
-| 3. Hacer todo Blizzard en Rust | Un único ejecutable | Obliga a reescribir Músicas entera |
+| 3. Hacer todo Glacier en Rust | Un único ejecutable | Obliga a reescribir Músicas entera |
 
 La opción 1 reduce el coste de B: se rehace la **interfaz**, no el motor. Los algoritmos de análisis, las reglas del formato y la escritura del `.json` siguen siendo los de `audio-framework`.
 
@@ -58,7 +58,7 @@ La opción 1 reduce el coste de B: se rehace la **interfaz**, no el motor. Los a
 
 ```text
 ┌────────────┬──────────────────────────────────────────────────┐
-│  BLIZZARD  │  Herramientas                                    │
+│  GLACIER   │  Herramientas                                    │
 │            │  ┌───────────────────┐  ┌───────────────────┐    │
 │  Inicio    │  │ Músicas           │  │ Mapas de audio    │    │
 │  Músicas   │  │ De YouTube a su   │  │ Intensidad y      │    │
@@ -84,7 +84,7 @@ Conserva el flujo completo: cargar enlace, recortar, elegir destino, nombrar, ca
 
 Cambios:
 
-- Adopta los colores de Blizzard.
+- Adopta los colores de Glacier.
 - Tras añadir un sonido aparece **«Crear su mapa de audio»**. Con una variante, se refiere al `.ogg` recién creado.
 - **Sustituir** un sonido que tiene mapa lo deja desactualizado. El resultado lo advierte y ofrece abrirlo.
 - **Borrar** un sonido borra también su mapa, y la confirmación lo dice expresamente. No se borra si otro sonido sigue usando ese `.ogg`. **[Propuesta]**
@@ -102,7 +102,7 @@ Elegido un pack o mod y su *namespace*, muestra **un elemento por archivo `.ogg`
 | Desactualizado | Se hizo para otra versión del audio | Revisar |
 | Con errores | El `.json` no cumple el formato | Ver el motivo |
 
-La ruta es siempre `assets/<ns>/audio_maps/<ruta>.json` y el identificador `<ns>:<ruta>`. Blizzard los rellena solo.
+La ruta es siempre `assets/<ns>/audio_maps/<ruta>.json` y el identificador `<ns>:<ruta>`. Glacier los rellena solo.
 
 También pueden abrirse un `.ogg`, un `.wav` o un `.json` sueltos, mediante diálogo o arrastrándolos. En ese caso, al guardar se pregunta dónde.
 
@@ -145,32 +145,32 @@ Conserva del editor actual:
 ## 7. Construcción
 
 ```text
-IdeaProjects/Blizzard/
-├── Blizzard.pyw          doble clic para abrir
-├── blizzard/             servidor local, ventana, configuración, packs y mods
+IdeaProjects/Glacier/
+├── Glacier.pyw          doble clic para abrir
+├── glacier/             servidor local, ventana, configuración, packs y mods
 ├── web/                  marco, inicio y estilos comunes
 ├── tools/
 │   ├── musicas/          manifiesto, servidor y página
 │   └── mapas/            manifiesto, servidor y página
 ├── engine/               programa Rust breve sobre audio-map-editor
-├── bin/                  blizzard-engine.exe ya compilado
+├── bin/                  glacier-engine.exe ya compilado
 └── tests/
 ```
 
-- **Servidor**: Python 3 con biblioteca estándar, solo en `127.0.0.1`, con las comprobaciones de origen actuales. Usa un puerto distinto de 8777 para convivir con Sound Studio. Abrir Blizzard dos veces reutiliza la instancia activa.
+- **Servidor**: Python 3 con biblioteca estándar, solo en `127.0.0.1`, con las comprobaciones de origen actuales. Usa un puerto distinto de 8777 para convivir con Sound Studio. Abrir Glacier dos veces reutiliza la instancia activa.
 - **Ventana**: Edge en modo aplicación, como hoy. Sin Edge, el navegador predeterminado.
 - **Interfaz**: HTML, CSS y JavaScript sin *framework* ni paso de compilación. Cada herramienta es una página aislada dentro del marco, para que sus estilos y atajos no se interfieran.
-- **Contrato de herramienta**: una carpeta en `tools/` con un manifiesto (identificador, nombre, descripción, icono, orden), una página y, si la necesita, una parte de servidor. Blizzard las descubre al arrancar. Una herramienta defectuosa se señala y no impide abrir las demás.
+- **Contrato de herramienta**: una carpeta en `tools/` con un manifiesto (identificador, nombre, descripción, icono, orden), una página y, si la necesita, una parte de servidor. Glacier las descubre al arrancar. Una herramienta defectuosa se señala y no impide abrir las demás.
 - **Packs y mods**: la lógica de carpetas, `.zip` y mods de Sound Studio pasa a ser común.
-- **Motor**: `blizzard-engine.exe` depende de `IdeaProjects\audio-framework\editor` sin su interfaz gráfica. Analiza, comprueba y escribe mapas. Se entrega compilado; Rust solo hace falta para recompilarlo.
+- **Motor**: `glacier-engine.exe` depende de `IdeaProjects\audio-framework\editor` sin su interfaz gráfica. Analiza, comprueba y escribe mapas. Se entrega compilado; Rust solo hace falta para recompilarlo.
 - **Edición**: el estado de edición vive en la página, separado del dibujo para poder probarlo. Antes de guardar, el motor siempre valida.
-- **Datos**: `%LOCALAPPDATA%\Blizzard`. En el primer arranque importa los recientes de Sound Studio sin modificarlos.
+- **Datos**: `%LOCALAPPDATA%\Glacier`. En el primer arranque importa los recientes de Sound Studio sin modificarlos.
 
 **Requisitos**: Windows, Python 3, Edge, y `yt-dlp` y `ffmpeg` para Músicas. Todos están instalados en este equipo.
 
 ## 8. Criterios de aceptación
 
-1. Con los mismos datos, un mapa de Blizzard es **idéntico byte a byte** al del editor original, comprobado con el audio de prueba de `audio-framework`.
+1. Con los mismos datos, un mapa de Glacier es **idéntico byte a byte** al del editor original, comprobado con el audio de prueba de `audio-framework`.
 2. Los mapas válidos e inválidos de prueba de `audio-framework` reciben el mismo veredicto.
 3. Flujo completo verificado en una carpeta de pack, un `.zip` y un mod: añadir sonido, crear mapa, etiquetar, guardar, reabrir.
 4. Probados: audio sustituido, `.json` dañado, `.zip` bloqueado, archivo cambiado en disco, cancelación y cierre con cambios.

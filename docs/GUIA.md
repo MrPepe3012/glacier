@@ -1,4 +1,4 @@
-# Guía de Blizzard Studio
+# Guía de Glacier
 
 1. [Continuar en otro equipo](#1-continuar-en-otro-equipo)
 2. [Usar la aplicación](#2-usar-la-aplicación)
@@ -13,8 +13,8 @@
 
 La cuenta de Claude y la de GitHub son independientes. Puede usar otra cuenta de Claude sin cambiar nada, pero el equipo necesita acceso a estos dos repositorios privados:
 
-- `MrPepe3012/blizzard-studio`: esta aplicación.
-- `MrPepe3012/audio-framework`: sus audios y mapas de muestra se usan en las pruebas, y su código, al recompilar el motor. Para usar Blizzard Studio no hace falta.
+- `MrPepe3012/glacier`: esta aplicación.
+- `MrPepe3012/audio-framework`: sus audios y mapas de muestra se usan en las pruebas, y su código, al recompilar el motor. Para usar Glacier no hace falta.
 
 Lo más sencillo es iniciar sesión con la misma cuenta de GitHub. Si prefiere otra, invítela en cada repositorio, desde *Settings → Collaborators*.
 
@@ -50,7 +50,7 @@ Las dos carpetas deben quedar **una junto a la otra**, con estos nombres:
 ```text
 IdeaProjects/
 ├── audio-framework/
-└── blizzard-studio/
+└── glacier/
 ```
 
 ```powershell
@@ -60,7 +60,7 @@ gh auth login
 mkdir "$HOME\IdeaProjects" -Force; cd "$HOME\IdeaProjects"
 ```
 ```powershell
-gh repo clone MrPepe3012/blizzard-studio
+gh repo clone MrPepe3012/glacier
 ```
 ```powershell
 gh repo clone MrPepe3012/audio-framework
@@ -68,13 +68,13 @@ gh repo clone MrPepe3012/audio-framework
 
 ### Paso 3. Comprobar que funciona
 
-Haga doble clic en `BlizzardStudio.pyw`. Al pie de la barra lateral debe leerse «Todo listo»; si falta algún programa, ahí aparece cuál y cómo instalarlo.
+Haga doble clic en `Glacier.pyw`. Al pie de la barra lateral debe leerse «Todo listo»; si falta algún programa, ahí aparece cuál y cómo instalarlo.
 
 ### Paso 4. Abrirla con Claude
 
-En la aplicación de escritorio de Claude, pestaña **Code**, inicie una sesión en la carpeta `blizzard-studio`. Claude leerá [CLAUDE.md](../CLAUDE.md), que contiene las decisiones, las reglas y el estado del proyecto. Para empezar puede escribirle:
+En la aplicación de escritorio de Claude, pestaña **Code**, inicie una sesión en la carpeta `glacier`. Claude leerá [CLAUDE.md](../CLAUDE.md), que contiene las decisiones, las reglas y el estado del proyecto. Para empezar puede escribirle:
 
-> Lee CLAUDE.md y docs/GUIA.md, ejecuta las pruebas y dime en qué estado está Blizzard Studio. Después quiero añadir…
+> Lee CLAUDE.md y docs/GUIA.md, ejecuta las pruebas y dime en qué estado está Glacier. Después quiero añadir…
 
 ### Qué no viaja con el repositorio
 
@@ -83,7 +83,7 @@ En la aplicación de escritorio de Claude, pestaña **Code**, inicie una sesión
 | Las conversaciones y la memoria de Claude | Nada: lo esencial está en `CLAUDE.md` |
 | Sus instrucciones personales, `%USERPROFILE%\.claude\CLAUDE.md` | Copie ese archivo a la misma ruta del otro equipo si quiere conservarlas |
 | Sus resource packs y mods | Cópielos o descárguelos aparte |
-| La lista de recientes, en `%LOCALAPPDATA%\Blizzard` | Se rellena sola al usar la aplicación |
+| La lista de recientes, en `%LOCALAPPDATA%\Glacier` | Se rellena sola al usar la aplicación |
 
 ## 2. Usar la aplicación
 
@@ -92,7 +92,7 @@ En la aplicación de escritorio de Claude, pestaña **Code**, inicie una sesión
 1. Pegue el enlace de YouTube y pulse **Cargar**.
 2. Elija el **destino**: carpeta de resource pack, `.zip` o proyecto de mod.
 3. Escriba el nombre del sonido y ajuste canales, carga y subtítulo.
-4. Añádalo. Blizzard Studio guarda el `.ogg` y actualiza `sounds.json`.
+4. Añádalo. Glacier guarda el `.ogg` y actualiza `sounds.json`.
 5. Si va a usarlo con audio-framework, pulse **Crear su mapa de audio**.
 
 Si dos sonidos comparten un mismo `.ogg`, borrar o reemplazar uno no afecta al otro.
@@ -110,7 +110,7 @@ La lista muestra cada sonido del destino con el estado de su mapa:
 
 Para crear un mapa:
 
-1. Pulse **Crear mapa**. Blizzard Studio analiza el audio y propone momentos destacados.
+1. Pulse **Crear mapa**. Glacier analiza el audio y propone momentos destacados.
 2. Escriba la **etiqueta** que quiera, por ejemplo `bell`, y acepte las sugerencias una a una o todas a la vez.
 3. Añada, mueva o elimine eventos en la línea de tiempo o en la tabla.
 4. Pulse **Guardar**. El archivo queda en `assets/<namespace>/audio_maps/<ruta>.json`.
@@ -135,15 +135,15 @@ También puede abrir un `.ogg`, `.wav` o `.json` suelto con los botones superior
 
 ## 3. Cómo está hecha
 
-Un servidor en Python, accesible solo desde su equipo, muestra cada herramienta en una ventana de Edge. No hay dependencias de Python que instalar ni paso de compilación para la interfaz: basta con editar un archivo y reiniciar Blizzard Studio.
+Un servidor en Python, accesible solo desde su equipo, muestra cada herramienta en una ventana de Edge. No hay dependencias de Python que instalar ni paso de compilación para la interfaz: basta con editar un archivo y reiniciar Glacier.
 
 | Ruta | Contenido |
 |---|---|
-| `BlizzardStudio.pyw` | Punto de entrada |
-| `blizzard/app.py` | Arranque, ventana y cierre |
-| `blizzard/server.py` | Servidor, rutas comunes y carga de herramientas |
-| `blizzard/targets.py` | Lectura y escritura de packs, `.zip` y mods |
-| `blizzard/core.py` | Configuración, errores y escritura segura |
+| `Glacier.pyw` | Punto de entrada |
+| `glacier/app.py` | Arranque, ventana y cierre |
+| `glacier/server.py` | Servidor, rutas comunes y carga de herramientas |
+| `glacier/targets.py` | Lectura y escritura de packs, `.zip` y mods |
+| `glacier/core.py` | Configuración, errores y escritura segura |
 | `web/` | Marco: inicio, barra lateral, tema (`theme.css`) y piezas comunes (`ui.css`, `common.js`) |
 | `tools/musicas/`, `tools/mapas/` | Las herramientas |
 | `engine/`, `bin/` | Motor de análisis en Rust y su ejecutable |
@@ -169,7 +169,7 @@ Cree una carpeta en `tools/`, con un nombre en minúsculas. Ejemplo mínimo, `to
 **`backend.py`** (solo si necesita leer o escribir en el equipo)
 
 ```python
-from blizzard.core import UserError
+from glacier.core import UserError
 
 
 def saludo(req):
@@ -195,14 +195,14 @@ ROUTES = {("GET", "saludo"): saludo}
 <p id="texto"></p>
 <script type="module">
   import { $, api } from "/common.js";
-  $("texto").textContent = (await api("api/saludo?nombre=Blizzard")).texto;
+  $("texto").textContent = (await api("api/saludo?nombre=Glacier")).texto;
   parent.postMessage({ type: "ready" }, location.origin);
 </script>
 </body>
 </html>
 ```
 
-Reinicie Blizzard Studio y aparecerá en Inicio. Si falla al cargar, se señala su error y las demás siguen funcionando. En las rutas `POST`, los datos recibidos están en `req.data`.
+Reinicie Glacier y aparecerá en Inicio. Si falla al cargar, se señala su error y las demás siguen funcionando. En las rutas `POST`, los datos recibidos están en `req.data`.
 
 ### Mensajes entre la herramienta y el marco
 
@@ -220,7 +220,7 @@ La herramienta recibe `target`, `changed`, `open` y `deactivate` (al dejar de es
 
 ## 5. Probar los cambios
 
-Desde la carpeta `blizzard-studio`, con `audio-framework` al lado:
+Desde la carpeta `glacier`, con `audio-framework` al lado:
 
 ```powershell
 python -W ignore -m unittest discover -s tests
@@ -232,14 +232,14 @@ node --test tests/model.test.mjs
 Para abrir la aplicación sin tocar su configuración real:
 
 ```powershell
-$env:BLIZZARD_DATA = "$env:TEMP\blizzard-pruebas"; python BlizzardStudio.pyw
+$env:GLACIER_DATA = "$env:TEMP\glacier-pruebas"; python Glacier.pyw
 ```
 
 | Variable | Uso |
 |---|---|
-| `BLIZZARD_DATA` | Carpeta de configuración alternativa |
-| `BLIZZARD_PORT` | Puerto fijo; por defecto, el primero libre entre 8790 y 8799 |
-| `BLIZZARD_NO_WINDOW=1` | Arranca sin ventana, para abrirla en un navegador |
+| `GLACIER_DATA` | Carpeta de configuración alternativa |
+| `GLACIER_PORT` | Puerto fijo; por defecto, el primero libre entre 8790 y 8799 |
+| `GLACIER_NO_WINDOW=1` | Arranca sin ventana, para abrirla en un navegador |
 
 Pruebe siempre con packs de muestra, nunca con proyectos reales.
 
@@ -254,13 +254,13 @@ winget install -e --id Rustlang.Rustup
 winget install -e --id Microsoft.VisualStudio.2022.BuildTools --override "--passive --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended"
 ```
 
-Con Blizzard Studio cerrada:
+Con Glacier cerrada:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File engine\build.ps1
 ```
 
-Repita después las pruebas e incluya el nuevo `bin/blizzard-engine.exe` al guardar los cambios.
+Repita después las pruebas e incluya el nuevo `bin/glacier-engine.exe` al guardar los cambios.
 
 ## 7. Guardar y sincronizar el trabajo
 
@@ -278,28 +278,28 @@ git add -A; git commit -m "Describa el cambio"; git push
 
 También puede pedírselo a Claude. Si alterna entre dos equipos, suba siempre los cambios antes de pasar al otro. Cuando tome una decisión importante, pida que la anote en `CLAUDE.md`: así la conocerá cualquier cuenta que continúe el proyecto.
 
-### Si clonó el proyecto cuando se llamaba `blizzard`
+### Si clonó el proyecto con su nombre anterior
 
-Desde esa carpeta, actualice la dirección del repositorio y descargue los cambios:
+El proyecto se llamó antes Blizzard. Desde esa carpeta, actualice la dirección del repositorio y descargue los cambios:
 
 ```powershell
-git remote set-url origin https://github.com/MrPepe3012/blizzard-studio.git
+git remote set-url origin https://github.com/MrPepe3012/glacier.git
 ```
 
 ```powershell
 git pull
 ```
 
-Después, con la aplicación y Claude cerrados, puede cambiar el nombre de la carpeta a `blizzard-studio`.
+Después, con la aplicación y Claude cerrados, cambie el nombre de la carpeta a `glacier`.
 
 ## 8. Problemas frecuentes
 
 | Síntoma | Solución |
 |---|---|
-| Falta ffmpeg o yt-dlp después de instalarlos | Cierre Blizzard Studio y vuelva a abrirla. Si continúa, reinicie sesión en Windows |
+| Falta ffmpeg o yt-dlp después de instalarlos | Cierre Glacier y vuelva a abrirla. Si continúa, reinicie sesión en Windows |
 | YouTube deja de descargar | Actualice yt-dlp con `winget upgrade yt-dlp.yt-dlp`; YouTube cambia a menudo |
-| «Falta blizzard-engine» | Recupere el ejecutable con `git checkout -- bin` o recompílelo (sección 6) |
+| «Falta glacier-engine» | Recupere el ejecutable con `git checkout -- bin` o recompílelo (sección 6) |
 | No se puede guardar en un `.zip` | Está en uso: desactívelo en Minecraft o cierre el programa que lo tenga abierto |
-| Las pruebas no encuentran `audio-framework` | Debe estar junto a `blizzard-studio`, no dentro |
+| Las pruebas no encuentran `audio-framework` | Debe estar junto a `glacier`, no dentro |
 | `gh repo clone` responde que no existe | La cuenta de GitHub no tiene acceso; compruébelo con `gh auth status` |
-| Doble clic no abre la ventana | Ejecute `python BlizzardStudio.pyw` en PowerShell para ver el error |
+| Doble clic no abre la ventana | Ejecute `python Glacier.pyw` en PowerShell para ver el error |

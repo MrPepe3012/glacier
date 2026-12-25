@@ -1,4 +1,4 @@
-"""Mapas de audio: lista, análisis y guardado. Las reglas del formato las aplica siempre blizzard-engine."""
+"""Mapas de audio: lista, análisis y guardado. Las reglas del formato las aplica siempre glacier-engine."""
 
 import hashlib
 import json
@@ -10,9 +10,9 @@ import threading
 import uuid
 from pathlib import Path
 
-from blizzard.core import (DATA_DIR, ENGINE, NO_WINDOW, Bytes, UserError, remember_target,
+from glacier.core import (DATA_DIR, ENGINE, NO_WINDOW, Bytes, UserError, remember_target,
                            write_atomically, write_lock)
-from blizzard.targets import NAMESPACE_RE, entry_files, map_rel, resolve_target
+from glacier.targets import NAMESPACE_RE, entry_files, map_rel, resolve_target
 
 WORK = DATA_DIR / "mapas"
 CACHE = WORK / "cache"
@@ -40,7 +40,7 @@ def sha(data):
 
 def engine(command, payload):
     if not ENGINE.is_file():
-        raise UserError("Falta bin\\blizzard-engine.exe. Genérelo con engine\\build.ps1.")
+        raise UserError("Falta bin\\glacier-engine.exe. Genérelo con engine\\build.ps1.")
     r = subprocess.run([str(ENGINE), command], input=json.dumps(payload).encode("utf-8"),
                        capture_output=True, creationflags=NO_WINDOW)
     try:
@@ -212,7 +212,7 @@ class LooseSource:
 def source_of(token):
     source = sources.get(token)
     if not source:
-        raise UserError("Este editor pertenece a una sesión anterior de Blizzard Studio. Guarde una copia y vuelva a abrirlo.")
+        raise UserError("Este editor pertenece a una sesión anterior de Glacier. Guarde una copia y vuelva a abrirlo.")
     return source
 
 
@@ -276,7 +276,7 @@ def engine_settings(s):
 
 def post_analyze(req):
     if not ENGINE.is_file():
-        raise UserError("Falta bin\\blizzard-engine.exe. Genérelo con engine\\build.ps1.")
+        raise UserError("Falta bin\\glacier-engine.exe. Genérelo con engine\\build.ps1.")
     audio = source_of(req.data.get("token")).audio_file()
     settings = engine_settings(req.data["settings"])
     job_id = uuid.uuid4().hex

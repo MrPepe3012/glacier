@@ -7,7 +7,7 @@ from urllib.parse import urlencode
 
 from helpers import AF, OGG, OGG2, Client, make_target
 
-from blizzard import targets
+from glacier import targets
 
 SETTINGS = {"windowMs": 20, "suggest": True, "sensitivity": 1, "minSpacingMs": 50, "minStrength": 0.1, "band": None}
 O, M = "assets/demo/sounds/m/p.ogg", "assets/demo/audio_maps/m/p.json"

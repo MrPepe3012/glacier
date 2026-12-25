@@ -78,15 +78,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3ded4057c258ba199e2d26386d3af3780957ecaee6c4ef4041c6b4b8b97c0b06"
 
 [[package]]
-name = "blizzard-engine"
-version = "0.1.0"
-dependencies = [
- "audio-map-editor",
- "serde",
- "serde_json",
-]
-
-[[package]]
 name = "block-buffer"
 version = "0.12.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -193,6 +184,15 @@ name = "extended"
 version = "0.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "af9673d8203fcb076b19dfd17e38b3d4ae9f44959416ea532ce72415a6020365"
+
+[[package]]
+name = "glacier-engine"
+version = "0.1.0"
+dependencies = [
+ "audio-map-editor",
+ "serde",
+ "serde_json",
+]
 
 [[package]]
 name = "heck"

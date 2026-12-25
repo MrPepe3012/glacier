@@ -6,8 +6,8 @@ from pathlib import Path
 
 from helpers import OGG, Client, make_target
 
-from blizzard import core, targets
-from blizzard.server import Clients
+from glacier import core, targets
+from glacier.server import Clients
 
 SOUNDS = json.dumps({"a": {"sounds": ["demo:a", "demo:compartido"]}, "b": {"sounds": [{"name": "demo:compartido"}]}}).encode()
 FILES = {"assets/demo/sounds.json": SOUNDS, "assets/demo/sounds/a.ogg": OGG,
@@ -68,7 +68,7 @@ class CoreTest(unittest.TestCase):
                 self.assertEqual(c("t/bien/api/x"), (200, {"v": 1}))
                 self.assertEqual(c.raw("t/bien/")[1], b"hola")
                 self.assertEqual(c("t/bien/api/x", headers={"Origin": "http://mala.example"})[0], 403)
-                self.assertEqual(c("api/forget", {}, {"X-Blizzard": "0"})[0], 403)
+                self.assertEqual(c("api/forget", {}, {"X-Glacier": "0"})[0], 403)
                 self.assertEqual(c("t/bien/..%2fbackend.py")[0], 404)
                 self.assertEqual(c.raw("t/bien/", headers={"Range": "bytes=1-2"}), (206, b"ol"))
             finally:

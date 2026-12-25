@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-ENGINE = ROOT / "bin" / "blizzard-engine.exe"
+ENGINE = ROOT / "bin" / "glacier-engine.exe"
 AF = ROOT.parent / "audio-framework"
 CLI = AF / "editor" / "target" / "release" / "audio-map-editor.exe"
 DEFAULTS = {"window_ms": 20, "max_duration_ms": 3600000, "onsets": {

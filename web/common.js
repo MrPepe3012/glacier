@@ -5,10 +5,10 @@ export const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", 
 export async function api(path, body, raw) {
   const opts = body === undefined ? {} : {
     method: "POST", body: raw ? body : JSON.stringify(body),
-    headers: { "Content-Type": raw ? "application/octet-stream" : "application/json", "X-Blizzard": "1" },
+    headers: { "Content-Type": raw ? "application/octet-stream" : "application/json", "X-Glacier": "1" },
   };
   let res;
-  try { res = await fetch(path, opts); } catch { throw new Error("Blizzard Studio no responde. Vuelva a abrir la aplicación; esta ventana conserva su trabajo."); }
+  try { res = await fetch(path, opts); } catch { throw new Error("Glacier no responde. Vuelva a abrir la aplicación; esta ventana conserva su trabajo."); }
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(data.error || `Error ${res.status}`);
   return data;

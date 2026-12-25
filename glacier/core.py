@@ -10,9 +10,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 WEB_DIR = ROOT / "web"
 TOOLS_DIR = ROOT / "tools"
-ENGINE = ROOT / "bin" / "blizzard-engine.exe"
+ENGINE = ROOT / "bin" / "glacier-engine.exe"
 LOCAL = Path(os.environ.get("LOCALAPPDATA", Path.home()))
-DATA_DIR = Path(os.environ.get("BLIZZARD_DATA") or LOCAL / "Blizzard")
+DATA_DIR = Path(os.environ.get("GLACIER_DATA") or LOCAL / "Glacier")
 CONFIG_FILE = DATA_DIR / "config.json"
 LEGACY_CONFIG = LOCAL / "MCSoundStudio" / "config.json"
 NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
@@ -35,7 +35,7 @@ class Bytes:
 def program(name):
     path = shutil.which(name)
     if not path:
-        raise UserError(f"No se encuentra {name}. Instálelo con «winget install {name}» y reinicie Blizzard Studio.")
+        raise UserError(f"No se encuentra {name}. Instálelo con «winget install {name}» y reinicie Glacier.")
     return path
 
 
