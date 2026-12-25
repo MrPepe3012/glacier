@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Mapas de audio</title>
+<link rel="stylesheet" href="/theme.css">
+<link rel="stylesheet" href="/ui.css">
+<style>
+  body { overflow: hidden; }
+  #listView { height: 100%; display: flex; flex-direction: column; padding: 22px 28px 0; gap: 14px; max-width: 1100px; }
+  .top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .top h1 { font-size: 20px; margin-right: auto; }
+  .dest { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+  .dest .n { flex: 1; min-width: 0; }
+  .dest .n div { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dest .n div:first-child { font-weight: 650; }
+  .rows { flex: 1; overflow: auto; margin: 0 -8px; padding: 0 8px 24px; }
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) 210px 120px; gap: 12px; align-items: center; padding: 8px 6px; border-top: 1px solid var(--line); }
+  .row .p { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; user-select: text; }
+  .row .why { grid-column: 1 / -1; color: var(--err); font-size: 12.5px; }
+  .row .btn { justify-self: end; }
+  .st { font-size: 13px; color: var(--faint); } .st.ready { color: var(--ok); } .st.stale { color: var(--warn); } .st.error { color: var(--err); }
+  .empty { color: var(--muted); padding: 40px 10px; text-align: center; }
+
+  #editView { height: 100%; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; }
+  .bar { display: flex; align-items: center; gap: 8px; padding: 9px 14px; border-bottom: 1px solid var(--line); background: var(--panel); flex-wrap: wrap; }
+  .bar h2 { font-size: 14.5px; font-weight: 650; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .grow { flex: 1; }
+  .dirty { width: 8px; height: 8px; border-radius: 50%; background: var(--warn); flex: none; }
+  .clock { min-width: 158px; text-align: center; font-size: 13px; }
+  .sep { width: 1px; height: 22px; background: var(--line); margin: 0 4px; }
+  .body { display: grid; grid-template-columns: minmax(0, 1fr) 344px; min-height: 0; }
+  #canvas { width: 100%; height: 100%; display: block; touch-action: none; outline-offset: -2px; }
+  .stage { position: relative; min-width: 0; min-height: 0; }
+  .stage .note { position: absolute; left: 12px; right: 12px; bottom: 12px; display: flex; align-items: center; gap: 10px; background: var(--panel); }
+  .stage .note span { flex: 1; }
+  .panel { border-left: 1px solid var(--line); background: var(--panel); overflow-y: auto; scrollbar-gutter: stable; }
+  details { border-bottom: 1px solid var(--line); padding: 0 14px; }
+  summary { cursor: pointer; font-weight: 650; font-size: 13.5px; padding: 11px 0; }
+  details > div { padding-bottom: 14px; display: grid; gap: 9px; }
+  .f { display: grid; grid-template-columns: 118px minmax(0, 1fr) 46px; gap: 8px; align-items: center; font-size: 13px; }
+  .f output { text-align: right; } .f .input { height: 30px; }
+  .f.two { grid-template-columns: 118px minmax(0, 1fr); }
+  .hz { display: flex; gap: 6px; align-items: center; } .hz .input { width: 78px; }
+  #events { height: 300px; overflow-y: auto; position: relative; margin: 0 -6px; scrollbar-gutter: stable; }
+  .ev { position: absolute; left: 0; right: 0; height: 32px; display: grid; grid-template-columns: 40px 78px minmax(0, 1fr) 62px 28px; gap: 4px; align-items: center; padding: 0 6px; border-radius: 7px; }
+  .ev.on { background: var(--accent-soft); }
+  .ev .input { height: 27px; padding: 0 6px; font-size: 12.5px; border-color: transparent; background: transparent; width: 100%; }
+  .ev .input:hover, .ev .input:focus { border-color: var(--line-2); background: var(--panel-2); }
+  .ev .input.bad { border-color: var(--err); }
+  .ev button.num { border: 0; background: none; color: var(--faint); cursor: pointer; font-size: 12px; text-align: left; padding: 6px 0; }
+  .sug { max-height: 240px; overflow-y: auto; }
+  .sug div { display: grid; grid-template-columns: 78px 1fr auto; gap: 8px; align-items: center; font-size: 12.5px; padding: 3px 0; }
+  .sug button.at { border: 0; background: none; cursor: pointer; text-align: left; padding: 4px; border-radius: 5px; } .sug .on button.at { background: var(--accent-soft); color: var(--accent); }
+  #problems > div { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: start; font-size: 13px; color: var(--err); }
+  .foot-bar { display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 4px 14px; border-top: 1px solid var(--line); background: var(--panel); font-size: 13px; color: var(--muted); }
+  .foot-bar.error { color: var(--err); } .foot-bar.warn { color: var(--warn); }
+  .menu { position: fixed; z-index: 20; background: var(--panel); border: 1px solid var(--line-2); border-radius: 9px; padding: 4px; box-shadow: var(--shadow); min-width: 190px; }
+  .menu button { display: block; width: 100%; border: 0; background: none; text-align: left; padding: 8px 10px; border-radius: 6px; cursor: pointer; }
+  .menu button:hover, .menu button:focus { background: var(--panel-2); }
+  #pick { width: min(600px, calc(100vw - 32px)); } #pickList { max-height: 50vh; overflow: auto; margin-top: 12px; }
+  #pickList h4 { margin: 14px 0 4px; font-size: 13px; color: var(--muted); font-weight: 600; }
+  #pickList button { display: flex; width: 100%; gap: 10px; border: 0; background: none; padding: 8px; border-radius: 7px; cursor: pointer; text-align: left; }
+  #pickList button:hover { background: var(--panel-2); }
+  body.drop::after { content: "Suelte aquí un audio .ogg o .wav, o un mapa .json"; position: fixed; inset: 10px; display: grid; place-items: center; font-size: 18px; border: 2px dashed var(--accent); border-radius: 14px; background: color-mix(in srgb, var(--bg) 88%, transparent); z-index: 40; }
+  .keys { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; font-size: 13px; color: var(--muted); } .keys b { color: var(--text); font-weight: 600; }
+  @media (max-width: 900px) { .body { grid-template-columns: minmax(0, 1fr) 300px; } }
+</style>
+</head>
+<body>
+<section id="listView">
+  <div class="top"><h1>Mapas de audio</h1>
+    <button class="btn" id="looseAudio">Abrir audio…</button><button class="btn" id="looseMap">Abrir .json…</button></div>
+  <div class="dest">
+    <div class="n"><div id="tName">Ningún destino elegido</div><div class="muted small" id="tPath">Elija el pack o mod cuyos sonidos quiere mapear.</div></div>
+    <label class="small muted" id="nsBox" hidden>Namespace <select class="input" id="ns"></select></label>
+    <button class="btn" id="pickBtn">Elegir…</button>
+  </div>
+  <div class="top" id="tools" hidden><input class="input grow" id="search" placeholder="Buscar sonido…" aria-label="Buscar sonido"><span class="small muted" id="count"></span>
+    <button class="btn ghost" id="refresh">Actualizar</button></div>
+  <div class="rows" id="rows"></div>
+</section>
+
+<section id="editView" hidden>
+  <div class="bar">
+    <button class="btn ghost" id="back">‹ Sonidos</button>
+    <h2 id="title"></h2><span class="dirty" id="dirty" title="Cambios sin guardar" hidden></span>
+    <span class="grow"></span>
+    <button class="btn ghost" id="help">Atajos</button>
+    <button class="btn" id="undo" title="Ctrl+Z">Deshacer</button><button class="btn" id="redo" title="Ctrl+Y">Rehacer</button>
+    <button class="btn" id="copy" title="Ctrl+Mayús+S">Guardar copia…</button><button class="btn primary" id="save" title="Ctrl+S">Guardar</button>
+  </div>
+  <div class="bar">
+    <button class="btn primary" id="play" title="Espacio" style="width:112px">Reproducir</button>
+    <span class="clock mono" id="clock"></span>
+    <label class="small muted" style="display:flex;align-items:center;gap:6px">Volumen <input type="range" id="volume" min="0" max="1" step="0.01" value="0.8" style="width:80px"></label>
+    <span class="sep"></span>
+    <label class="small muted">Etiqueta <input class="input mono" id="label" style="width:104px" list="labels" spellcheck="false" autocomplete="off"></label><datalist id="labels"></datalist>
+    <label class="small muted">Fuerza <input class="input mono" id="strength" type="number" min="0" max="1" step="0.05" style="width:68px"></label>
+    <button class="btn" id="add" title="E">Añadir evento</button>
+    <span class="grow"></span>
+    <button class="btn icon" id="zoomOut" aria-label="Alejar" title="−">−</button><button class="btn icon" id="zoomIn" aria-label="Acercar" title="+">+</button><button class="btn" id="fit">Ver todo</button>
+    <label class="small muted"><input type="checkbox" id="follow" checked> Seguir</label>
+  </div>
+  <div class="body">
+    <div class="stage"><canvas id="canvas" tabindex="0" aria-label="Línea de tiempo del audio"></canvas>
+      <div class="note warn" id="banner" hidden><span id="bannerText"></span><button class="btn sm" id="bannerBtn"></button></div></div>
+    <div class="panel">
+      <details id="problemBox" open hidden><summary>Problemas</summary><div id="problems"></div></details>
+      <details open><summary id="evTitle">Eventos</summary><div><p class="small muted" id="noEvents">Haga doble clic en la línea de tiempo, pulse E o acepte una sugerencia.</p><div id="events"></div></div></details>
+      <details open><summary id="sgTitle">Sugerencias</summary><div>
+        <p class="small muted">Momentos en los que el sonido cambia bruscamente. Solo se guardan si las acepta.</p>
+        <label class="f"><span>Desde fuerza</span><input type="range" id="minAccept" min="0" max="1" step="0.01" value="0.3"><output id="minAcceptV"></output></label>
+        <button class="btn sm" id="acceptAll"></button><div class="sug" id="sug"></div></div></details>
+      <details><summary>Análisis</summary><div>
+        <label class="f"><span>Ventana (ms)</span><input type="range" id="sWindow" min="10" max="25" step="1" value="20"><output></output></label>
+        <label class="small"><input type="checkbox" id="sSuggest" checked> Sugerir eventos</label>
+        <div id="sOnsets" style="display:grid;gap:9px">
+          <label class="f"><span>Sensibilidad</span><input type="range" id="sSens" min="-1" max="1" step="0.01" value="0"><output></output></label>
+          <label class="f"><span>Fuerza mínima</span><input type="range" id="sMin" min="0" max="1" step="0.01" value="0.1"><output></output></label>
+          <label class="f two"><span>Separación (ms)</span><input class="input" type="number" id="sGap" min="10" max="2000" value="50"></label>
+          <label class="small"><input type="checkbox" id="sBand"> Solo una banda de frecuencia</label>
+          <div class="hz small" id="hz" hidden><input class="input" type="number" id="sLow" min="0" max="20000" value="200" aria-label="Desde, en hercios"> a <input class="input" type="number" id="sHigh" min="1" max="24000" value="2000" aria-label="Hasta, en hercios"> Hz</div>
+        </div>
+        <button class="btn" id="reanalyze">Reanalizar</button><p class="small muted">Sustituye la intensidad y las sugerencias. Sus eventos se conservan.</p></div></details>
+      <details><summary>Origen</summary><div class="small">
+        <div id="srcInfo" class="muted" style="user-select:text;overflow-wrap:anywhere"></div>
+        <label>Recurso: el .ogg al que pertenece<input class="input mono" id="resource" style="width:100%;margin-top:4px" spellcheck="false"></label>
+        <label>Sonido: el evento, solo informativo<input class="input mono" id="sound" style="width:100%;margin-top:4px" spellcheck="false"></label></div></details>
+    </div>
+  </div>
+  <div class="foot-bar" id="foot"><span class="spin" id="busy" hidden></span><span id="msg" role="status" style="flex:1"></span><button class="btn sm" id="cancel" hidden>Cancelar</button></div>
+</section>
+
+<dialog id="pick"><h3>Elegir destino</h3><div class="top"><button class="btn" data-kind="folder">Carpeta de pack o mod…</button><button class="btn" data-kind="zip">Pack .zip…</button></div>
+  <div id="pickList"></div><div class="foot"><button class="btn ghost" id="pickClose">Cancelar</button></div></dialog>
+<dialog id="keys"><h3>Atajos y gestos</h3><div class="keys">
+  <b>Rueda</b><span>Zoom</span><b>Mayús + rueda, botón central</b><span>Desplazarse</span><b>Clic</b><span>Mover el cursor o seleccionar</span>
+  <b>Arrastrar un evento</b><span>Moverlo</span><b>Doble clic</b><span>Añadir un evento o aceptar una sugerencia</span><b>Espacio, Inicio</b><span>Reproducir o pausar, volver al principio</span>
+  <b>E</b><span>Añadir un evento en el cursor</span><b>A</b><span>Aceptar la sugerencia seleccionada</span><b>Supr</b><span>Eliminar el evento seleccionado</span>
+  <b>← →</b><span>Ajustar 1 ms el evento, o 10 ms con Mayús; sin selección, mover el cursor</span><b>+ −</b><span>Zoom</span>
+  <b>Ctrl + Z, Ctrl + Y</b><span>Deshacer, rehacer</span><b>Ctrl + S</b><span>Guardar</span><b>Ctrl + Mayús + S</b><span>Guardar una copia</span>
+  <b>Ctrl + O</b><span>Abrir un audio suelto; con Mayús, un .json</span></div><div class="foot"><button class="btn" onclick="this.closest('dialog').close()">Cerrar</button></div></dialog>
+<audio id="audio" preload="auto"></audio>
+<script type="module" src="app.js"></script>
+</body>
+</html>

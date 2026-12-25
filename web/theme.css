@@ -1,0 +1,23 @@
+/* Identidad de Blizzard: azul noche, superficies frías y un único acento de hielo. La comparten todas las herramientas. */
+:root {
+  --bg: #0a101b; --panel: #101927; --panel-2: #162234; --line: #213047; --line-2: #2e4160;
+  --text: #e8f0f9; --muted: #9db0c8; --faint: #7a8eaa;
+  --accent: #8fdcff; --accent-2: #b8e9ff; --accent-ink: #04202f; --accent-soft: rgba(143, 220, 255, .13);
+  --warn: #f5c265; --err: #ff8a8a; --err-soft: rgba(255, 138, 138, .12); --ok: #86dfb8;
+  --wave: #44566f; --wave-sel: #8fdcff; --shade: rgba(5, 9, 16, .5);
+  --lane: #0d1522; --intensity: #a9b8ff; --playhead: #ff7b72; --selected: #ffd76a;
+  --shadow: 0 12px 40px rgba(0, 5, 15, .5);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #edf3f9; --panel: #ffffff; --panel-2: #f3f7fb; --line: #dae4ef; --line-2: #c4d2e1;
+    --text: #0e1c2e; --muted: #4c6079; --faint: #63768e;
+    --accent: #0a6ea8; --accent-2: #085a8a; --accent-ink: #ffffff; --accent-soft: rgba(10, 110, 168, .1);
+    --warn: #8f5a00; --err: #c22b2b; --err-soft: rgba(194, 43, 43, .08); --ok: #13734b;
+    --wave: #b4c4d6; --wave-sel: #0a6ea8; --shade: rgba(237, 243, 249, .6);
+    --lane: #f8fbfe; --intensity: #5163c4; --playhead: #d63a30; --selected: #b97800;
+    --shadow: 0 12px 40px rgba(20, 40, 70, .16);
+    color-scheme: light;
+  }
+}

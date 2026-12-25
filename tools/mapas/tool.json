@@ -1,0 +1,6 @@
+{
+  "name": "Mapas de audio",
+  "description": "Analiza la intensidad de un sonido, etiqueta sus eventos y guarda el .json de audio-framework.",
+  "icon": "<path d='M3 12h2l2-6 3 13 3-16 3 12 2-3h3'/>",
+  "order": 20
+}

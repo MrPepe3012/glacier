@@ -1,0 +1,6 @@
+{
+  "name": "Músicas",
+  "description": "Convierte un enlace de YouTube en un sonido de Minecraft y lo añade a su pack o mod.",
+  "icon": "<path d='M9 18V6l11-2v12M9 18a3 3 0 1 1-3-3 3 3 0 0 1 3 3zM20 16a3 3 0 1 1-3-3 3 3 0 0 1 3 3z'/>",
+  "order": 10
+}
