@@ -1,4 +1,4 @@
-# Blizzard
+# Blizzard Studio
 
 Centro de herramientas de escritorio para proyectos de Minecraft, en Windows. Reúne en una sola ventana:
 
@@ -17,7 +17,7 @@ winget install -e --id Gyan.FFmpeg
 winget install -e --id yt-dlp.yt-dlp
 ```
 
-Después, doble clic en `Blizzard.pyw`.
+Después, doble clic en `BlizzardStudio.pyw`.
 
 ## Documentación
 

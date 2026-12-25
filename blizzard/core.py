@@ -35,7 +35,7 @@ class Bytes:
 def program(name):
     path = shutil.which(name)
     if not path:
-        raise UserError(f"No se encuentra {name}. Instálelo con «winget install {name}» y reinicie Blizzard.")
+        raise UserError(f"No se encuentra {name}. Instálelo con «winget install {name}» y reinicie Blizzard Studio.")
     return path
 
 

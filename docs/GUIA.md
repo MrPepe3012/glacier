@@ -1,4 +1,4 @@
-# Guía de Blizzard
+# Guía de Blizzard Studio
 
 1. [Continuar en otro equipo](#1-continuar-en-otro-equipo)
 2. [Usar la aplicación](#2-usar-la-aplicación)
@@ -13,8 +13,8 @@
 
 La cuenta de Claude y la de GitHub son independientes. Puede usar otra cuenta de Claude sin cambiar nada, pero el equipo necesita acceso a estos dos repositorios privados:
 
-- `MrPepe3012/blizzard`: esta aplicación.
-- `MrPepe3012/audio-framework`: sus audios y mapas de muestra se usan en las pruebas, y su código, al recompilar el motor. Para usar Blizzard no hace falta.
+- `MrPepe3012/blizzard-studio`: esta aplicación.
+- `MrPepe3012/audio-framework`: sus audios y mapas de muestra se usan en las pruebas, y su código, al recompilar el motor. Para usar Blizzard Studio no hace falta.
 
 Lo más sencillo es iniciar sesión con la misma cuenta de GitHub. Si prefiere otra, invítela en cada repositorio, desde *Settings → Collaborators*.
 
@@ -50,7 +50,7 @@ Las dos carpetas deben quedar **una junto a la otra**, con estos nombres:
 ```text
 IdeaProjects/
 ├── audio-framework/
-└── blizzard/
+└── blizzard-studio/
 ```
 
 ```powershell
@@ -60,7 +60,7 @@ gh auth login
 mkdir "$HOME\IdeaProjects" -Force; cd "$HOME\IdeaProjects"
 ```
 ```powershell
-gh repo clone MrPepe3012/blizzard
+gh repo clone MrPepe3012/blizzard-studio
 ```
 ```powershell
 gh repo clone MrPepe3012/audio-framework
@@ -68,13 +68,13 @@ gh repo clone MrPepe3012/audio-framework
 
 ### Paso 3. Comprobar que funciona
 
-Haga doble clic en `Blizzard.pyw`. Al pie de la barra lateral debe leerse «Todo listo»; si falta algún programa, ahí aparece cuál y cómo instalarlo.
+Haga doble clic en `BlizzardStudio.pyw`. Al pie de la barra lateral debe leerse «Todo listo»; si falta algún programa, ahí aparece cuál y cómo instalarlo.
 
 ### Paso 4. Abrirla con Claude
 
-En la aplicación de escritorio de Claude, pestaña **Code**, inicie una sesión en la carpeta `blizzard`. Claude leerá [CLAUDE.md](../CLAUDE.md), que contiene las decisiones, las reglas y el estado del proyecto. Para empezar puede escribirle:
+En la aplicación de escritorio de Claude, pestaña **Code**, inicie una sesión en la carpeta `blizzard-studio`. Claude leerá [CLAUDE.md](../CLAUDE.md), que contiene las decisiones, las reglas y el estado del proyecto. Para empezar puede escribirle:
 
-> Lee CLAUDE.md y docs/GUIA.md, ejecuta las pruebas y dime en qué estado está Blizzard. Después quiero añadir…
+> Lee CLAUDE.md y docs/GUIA.md, ejecuta las pruebas y dime en qué estado está Blizzard Studio. Después quiero añadir…
 
 ### Qué no viaja con el repositorio
 
@@ -92,7 +92,7 @@ En la aplicación de escritorio de Claude, pestaña **Code**, inicie una sesión
 1. Pegue el enlace de YouTube y pulse **Cargar**.
 2. Elija el **destino**: carpeta de resource pack, `.zip` o proyecto de mod.
 3. Escriba el nombre del sonido y ajuste canales, carga y subtítulo.
-4. Añádalo. Blizzard guarda el `.ogg` y actualiza `sounds.json`.
+4. Añádalo. Blizzard Studio guarda el `.ogg` y actualiza `sounds.json`.
 5. Si va a usarlo con audio-framework, pulse **Crear su mapa de audio**.
 
 Si dos sonidos comparten un mismo `.ogg`, borrar o reemplazar uno no afecta al otro.
@@ -110,7 +110,7 @@ La lista muestra cada sonido del destino con el estado de su mapa:
 
 Para crear un mapa:
 
-1. Pulse **Crear mapa**. Blizzard analiza el audio y propone momentos destacados.
+1. Pulse **Crear mapa**. Blizzard Studio analiza el audio y propone momentos destacados.
 2. Escriba la **etiqueta** que quiera, por ejemplo `bell`, y acepte las sugerencias una a una o todas a la vez.
 3. Añada, mueva o elimine eventos en la línea de tiempo o en la tabla.
 4. Pulse **Guardar**. El archivo queda en `assets/<namespace>/audio_maps/<ruta>.json`.
@@ -135,11 +135,11 @@ También puede abrir un `.ogg`, `.wav` o `.json` suelto con los botones superior
 
 ## 3. Cómo está hecha
 
-Un servidor en Python, accesible solo desde su equipo, muestra cada herramienta en una ventana de Edge. No hay dependencias de Python que instalar ni paso de compilación para la interfaz: basta con editar un archivo y reiniciar Blizzard.
+Un servidor en Python, accesible solo desde su equipo, muestra cada herramienta en una ventana de Edge. No hay dependencias de Python que instalar ni paso de compilación para la interfaz: basta con editar un archivo y reiniciar Blizzard Studio.
 
 | Ruta | Contenido |
 |---|---|
-| `Blizzard.pyw` | Punto de entrada |
+| `BlizzardStudio.pyw` | Punto de entrada |
 | `blizzard/app.py` | Arranque, ventana y cierre |
 | `blizzard/server.py` | Servidor, rutas comunes y carga de herramientas |
 | `blizzard/targets.py` | Lectura y escritura de packs, `.zip` y mods |
@@ -202,7 +202,7 @@ ROUTES = {("GET", "saludo"): saludo}
 </html>
 ```
 
-Reinicie Blizzard y aparecerá en Inicio. Si falla al cargar, se señala su error y las demás siguen funcionando. En las rutas `POST`, los datos recibidos están en `req.data`.
+Reinicie Blizzard Studio y aparecerá en Inicio. Si falla al cargar, se señala su error y las demás siguen funcionando. En las rutas `POST`, los datos recibidos están en `req.data`.
 
 ### Mensajes entre la herramienta y el marco
 
@@ -220,7 +220,7 @@ La herramienta recibe `target`, `changed`, `open` y `deactivate` (al dejar de es
 
 ## 5. Probar los cambios
 
-Desde la carpeta `blizzard`, con `audio-framework` al lado:
+Desde la carpeta `blizzard-studio`, con `audio-framework` al lado:
 
 ```powershell
 python -W ignore -m unittest discover -s tests
@@ -232,7 +232,7 @@ node --test tests/model.test.mjs
 Para abrir la aplicación sin tocar su configuración real:
 
 ```powershell
-$env:BLIZZARD_DATA = "$env:TEMP\blizzard-pruebas"; python Blizzard.pyw
+$env:BLIZZARD_DATA = "$env:TEMP\blizzard-pruebas"; python BlizzardStudio.pyw
 ```
 
 | Variable | Uso |
@@ -254,7 +254,7 @@ winget install -e --id Rustlang.Rustup
 winget install -e --id Microsoft.VisualStudio.2022.BuildTools --override "--passive --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended"
 ```
 
-Con Blizzard cerrada:
+Con Blizzard Studio cerrada:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File engine\build.ps1
@@ -278,14 +278,28 @@ git add -A; git commit -m "Describa el cambio"; git push
 
 También puede pedírselo a Claude. Si alterna entre dos equipos, suba siempre los cambios antes de pasar al otro. Cuando tome una decisión importante, pida que la anote en `CLAUDE.md`: así la conocerá cualquier cuenta que continúe el proyecto.
 
+### Si clonó el proyecto cuando se llamaba `blizzard`
+
+Desde esa carpeta, actualice la dirección del repositorio y descargue los cambios:
+
+```powershell
+git remote set-url origin https://github.com/MrPepe3012/blizzard-studio.git
+```
+
+```powershell
+git pull
+```
+
+Después, con la aplicación y Claude cerrados, puede cambiar el nombre de la carpeta a `blizzard-studio`.
+
 ## 8. Problemas frecuentes
 
 | Síntoma | Solución |
 |---|---|
-| Falta ffmpeg o yt-dlp después de instalarlos | Cierre Blizzard y vuelva a abrirla. Si continúa, reinicie sesión en Windows |
+| Falta ffmpeg o yt-dlp después de instalarlos | Cierre Blizzard Studio y vuelva a abrirla. Si continúa, reinicie sesión en Windows |
 | YouTube deja de descargar | Actualice yt-dlp con `winget upgrade yt-dlp.yt-dlp`; YouTube cambia a menudo |
 | «Falta blizzard-engine» | Recupere el ejecutable con `git checkout -- bin` o recompílelo (sección 6) |
 | No se puede guardar en un `.zip` | Está en uso: desactívelo en Minecraft o cierre el programa que lo tenga abierto |
-| Las pruebas no encuentran `audio-framework` | Debe estar junto a `blizzard`, no dentro |
+| Las pruebas no encuentran `audio-framework` | Debe estar junto a `blizzard-studio`, no dentro |
 | `gh repo clone` responde que no existe | La cuenta de GitHub no tiene acceso; compruébelo con `gh auth status` |
-| Doble clic no abre la ventana | Ejecute `python Blizzard.pyw` en PowerShell para ver el error |
+| Doble clic no abre la ventana | Ejecute `python BlizzardStudio.pyw` en PowerShell para ver el error |

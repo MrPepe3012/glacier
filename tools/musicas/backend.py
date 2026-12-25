@@ -231,7 +231,7 @@ def add_sound(data):
                 n += 1
         file_rel = f"assets/{ns}/sounds/{path}.ogg"
         changes[file_rel] = ogg
-        # El mapa de este mismo .ogg se conserva: queda desactualizado y Blizzard lo advierte.
+        # El mapa de este mismo .ogg se conserva: queda desactualizado y Blizzard Studio lo advierte.
         changes.pop(map_rel(file_rel), None)
         stale_map = target.read(map_rel(file_rel)) is not None
         sound = {"name": f"{ns}:{path}"}

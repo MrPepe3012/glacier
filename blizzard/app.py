@@ -56,11 +56,11 @@ def main():
             if is_blizzard(port):
                 return open_window(port)
     if server is None:
-        raise SystemExit("No hay ningún puerto libre para Blizzard.")
+        raise SystemExit("No hay ningún puerto libre para Blizzard Studio.")
     core.import_legacy()
     threading.Thread(target=server.serve_forever, daemon=True).start()
     if os.environ.get("BLIZZARD_NO_WINDOW") == "1":
-        print(f"Blizzard en http://{HOST}:{port}", flush=True)
+        print(f"Blizzard Studio en http://{HOST}:{port}", flush=True)
         while True:
             time.sleep(1)
     open_window(port)

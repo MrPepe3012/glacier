@@ -1,1 +1,1 @@
-"""Blizzard: un hub local de herramientas."""
+"""Blizzard Studio: un hub local de herramientas."""

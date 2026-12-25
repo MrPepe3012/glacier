@@ -2,7 +2,7 @@
 name = "blizzard-engine"
 version = "0.1.0"
 edition = "2024"
-description = "Puente entre Blizzard y el motor de audio-framework"
+description = "Puente entre Blizzard Studio y el motor de audio-framework"
 
 [dependencies]
 # Biblioteca original, sin su interfaz gráfica.

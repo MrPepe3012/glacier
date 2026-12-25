@@ -8,7 +8,7 @@ export async function api(path, body, raw) {
     headers: { "Content-Type": raw ? "application/octet-stream" : "application/json", "X-Blizzard": "1" },
   };
   let res;
-  try { res = await fetch(path, opts); } catch { throw new Error("Blizzard no responde. Vuelva a abrir la aplicación; esta ventana conserva su trabajo."); }
+  try { res = await fetch(path, opts); } catch { throw new Error("Blizzard Studio no responde. Vuelva a abrir la aplicación; esta ventana conserva su trabajo."); }
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(data.error || `Error ${res.status}`);
   return data;

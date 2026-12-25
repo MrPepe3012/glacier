@@ -212,7 +212,7 @@ class LooseSource:
 def source_of(token):
     source = sources.get(token)
     if not source:
-        raise UserError("Este editor pertenece a una sesión anterior de Blizzard. Guarde una copia y vuelva a abrirlo.")
+        raise UserError("Este editor pertenece a una sesión anterior de Blizzard Studio. Guarde una copia y vuelva a abrirlo.")
     return source
 
 
